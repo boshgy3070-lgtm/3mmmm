@@ -1,0 +1,202 @@
+{
+  "entities": {
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Stores a student or group journey progress, class assignment, submitted answers, points, and lock status.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "normalizedName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "classRoom": {
+          "type": "string",
+          "enum": ["3م / أ", "3م / ب", "3م / ج"]
+        },
+        "answers": {
+          "type": "object",
+          "description": "Map of questionId to selected option index."
+        },
+        "completedStages": {
+          "type": "array",
+          "description": "List of completed stage IDs (max 4)."
+        },
+        "isCompleted": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["in_progress", "completed"]
+        },
+        "totalPoints": {
+          "type": "number"
+        },
+        "maxPoints": {
+          "type": "number"
+        },
+        "correctCount": {
+          "type": "number"
+        },
+        "answeredCount": {
+          "type": "number"
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "createdAtMs": {
+          "type": "number"
+        },
+        "updatedAtMs": {
+          "type": "number"
+        },
+        "completedAtMs": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "studentName",
+        "normalizedName",
+        "classRoom",
+        "answers",
+        "completedStages",
+        "isCompleted",
+        "status",
+        "totalPoints",
+        "maxPoints",
+        "correctCount",
+        "answeredCount",
+        "totalQuestions",
+        "accuracy",
+        "createdAtMs",
+        "updatedAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII ranking entry synced atomically with student submissions.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "classRoom": {
+          "type": "string",
+          "enum": ["3م / أ", "3م / ب", "3م / ج"]
+        },
+        "totalPoints": {
+          "type": "number"
+        },
+        "maxPoints": {
+          "type": "number"
+        },
+        "correctCount": {
+          "type": "number"
+        },
+        "answeredCount": {
+          "type": "number"
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "completedStagesCount": {
+          "type": "number"
+        },
+        "isCompleted": {
+          "type": "boolean"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "updatedAtMs": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "studentName",
+        "classRoom",
+        "totalPoints",
+        "maxPoints",
+        "correctCount",
+        "answeredCount",
+        "totalQuestions",
+        "completedStagesCount",
+        "isCompleted",
+        "accuracy",
+        "updatedAtMs",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Optional trusted teacher/admin registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["teacher"]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": ["role", "name"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": { "$ref": "StudentRecord" },
+      "description": "Student/group answers, progress, points, and locked completion state."
+    },
+    "/leaderboard/{studentId}": {
+      "schema": { "$ref": "LeaderboardEntry" },
+      "description": "Public ranking summary containing no personal contact information."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "AdminUser" },
+      "description": "Teacher admin UID lookup documents."
+    }
+  }
+}

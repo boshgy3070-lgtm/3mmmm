@@ -1,0 +1,6 @@
+{
+  "name": "رحلة المهارات الرقمية",
+  "description": "لعبة تعليمية تفاعلية لمادة المهارات الرقمية للصف الثالث المتوسط — متوسطة ديحمة / إعداد المعلمة أسماء قيسي",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

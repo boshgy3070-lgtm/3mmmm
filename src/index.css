@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Amiri", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-emerald-brand: #0f5c52;
+  --color-emerald-brand-dark: #0a423b;
+  --color-gold-brand: #c59b27;
+  --color-gold-soft: #f7f1df;
+  --color-canvas: #f4f7f9;
+}
+
+@layer base {
+  html {
+    font-family: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f4f7f9;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    outline-color: #0f5c52;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.certificate-paper {
+  background-color: #fffdf7;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(15, 92, 82, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(197, 155, 39, 0.06) 0%, transparent 42%);
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-certificate {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
